@@ -1,0 +1,94 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  width: 100%;
+  padding: 1rem 0 0.75rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(to bottom, var(--toolbar-bg, #f1f5f9) 75%, transparent);
+}
+
+.toolbar-btn {
+  padding: 0.65rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, color 0.2s;
+}
+
+.toolbar-btn-primary {
+  color: #fff;
+  background: #2563eb;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.toolbar-btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.toolbar-btn-secondary {
+  color: #1a1a2e;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.toolbar-btn-secondary:hover {
+  background: #f8fafc;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .toolbar {
+    justify-content: center;
+  }
+
+  .toolbar-btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media print {
+  .toolbar {
+    display: none;
+  }
+}
+
+.resume.pdf-exporting {
+  max-width: none !important;
+  width: 794px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  transform: none !important;
+  position: relative !important;
+  left: 0 !important;
+  top: 0 !important;
+}
+
+#pdf-export-wrapper {
+  width: 794px !important;
+  overflow: visible !important;
+}
+
+#pdf-export-wrapper .resume {
+  margin: 0 !important;
+}

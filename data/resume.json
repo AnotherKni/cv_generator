@@ -1,0 +1,61 @@
+{
+  "name": {
+    "first": "Silvio",
+    "last": "Dalmolin",
+    "full": "Silvio Gustavo Tobias Dalmolin"
+  },
+  "role": "Desenvolvedor Front-end",
+  "contact": {
+    "phone": "(41) 9916-57182",
+    "email": "silviogtd1.dalmolin@gmail.com",
+    "address": "Rua Corvina, Curitiba"
+  },
+  "profile": "Desenvolvedor front-end cursando Sistemas de Informação, com 4 anos de experiência no desenvolvimento de soluções web e mobile. Possuo uma base teórica sólida somada à prática em projetos para os setores financeiro e de vendas online. Busco integrar uma equipe dinâmica, onde eu possa continuar aprendendo, contribuir com entregas de alto valor e evoluir junto aos desafios do negócio.",
+  "experience": [
+    {
+      "title": "Desenvolvedor Front End Junior II",
+      "company": "Santos Vahlis Group",
+      "period": "2025 — 2025",
+      "description": "Desenvolvimento de aplicações financeiras e web banking, atuando na interface visual, utilizando React."
+    },
+    {
+      "title": "Desenvolvedor Front End Junior",
+      "company": "Triacom Tecnologia",
+      "period": "2021 — 2025",
+      "description": "Desenvolvimento e manutenção de aplicações financeiras (dashboards, maquininhas de cartão e contas virtuais), utilizando Flutter e React."
+    }
+  ],
+  "education": [
+    {
+      "title": "Bacharelado em Sistemas de Informação",
+      "institution": "Universidade Estácio",
+      "period": "2021 — 2026",
+      "detail": "8º período"
+    },
+    {
+      "title": "Ensino Médio",
+      "institution": "Colégio Sesi — Boqueirão, Curitiba",
+      "period": "2017 — 2020",
+      "detail": ""
+    }
+  ],
+  "skills": [
+    { "label": "Linguagens de Programação", "value": "Dart, JavaScript, TypeScript, PHP, C#, C++" },
+    { "label": "Frameworks", "value": "Flutter, React, Next.js, Laravel" },
+    { "label": "Banco de Dados", "value": "MySQL, MongoDB, PostgreSQL" },
+    { "label": "Metodologias", "value": "OOP, Scrum, Kanban, DDD" },
+    { "label": "Outros", "value": "Android, GitHub, GitLab, Bitbucket" },
+    { "label": "Idiomas", "value": "Português e Inglês" }
+  ],
+  "theme": {
+    "accent": "#2563eb",
+    "accentSoft": "#eff6ff",
+    "text": "#1a1a2e",
+    "textMuted": "#4a4a68",
+    "textLight": "#6b6b8a",
+    "paper": "#ffffff",
+    "pageBg": "#f1f5f9",
+    "sidebarBg": "#0f172a",
+    "headerBg": "#1e3a5f"
+  }
+}

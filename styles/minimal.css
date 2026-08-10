@@ -1,0 +1,191 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --ink: #111;
+  --ink-muted: #444;
+  --ink-light: #777;
+  --border: #ddd;
+  --paper: #fff;
+  --bg: #fafafa;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.resume {
+  margin: 2.5rem auto;
+  padding: 3rem 3.5rem;
+  background: var(--paper);
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+
+.header {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.name {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.role {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+  font-weight: 400;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--ink-light);
+}
+
+.contact-row a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sep {
+  color: var(--border);
+}
+
+.section {
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+.profile-text {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.entry {
+  margin-bottom: 1rem;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.entry-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.entry-company {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  font-style: italic;
+}
+
+.entry-date {
+  font-size: 0.78rem;
+  color: var(--ink-light);
+  white-space: nowrap;
+}
+
+.entry-description {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.25rem;
+}
+
+.skills-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skills-inline .skill-group {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.skills-inline .skill-label {
+  font-weight: 600;
+  min-width: 180px;
+  flex-shrink: 0;
+}
+
+.skills-inline p {
+  color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+  .resume {
+    margin: 1rem;
+    padding: 2rem 1.5rem;
+  }
+
+  .skills-inline .skill-group {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .resume {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .section,
+  .entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: none;
+  }
+}

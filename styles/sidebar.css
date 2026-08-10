@@ -1,0 +1,351 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #e2e8f0;
+  --sidebar-muted: #94a3b8;
+  --accent: #38bdf8;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --paper: #ffffff;
+  --bg: #f1f5f9;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.resume {
+  --sidebar-width: 240px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  align-items: stretch;
+  margin: 2.5rem auto;
+  background: var(--paper);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sidebar-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100%;
+  min-height: 100%;
+  background: var(--sidebar-bg);
+  z-index: 0;
+  border-radius: 4px 0 0 4px;
+  pointer-events: none;
+}
+
+.sidebar {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  color: var(--sidebar-text);
+  padding: 2.25rem 1.75rem;
+  align-self: stretch;
+}
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem 2.25rem;
+  align-self: stretch;
+  background: var(--paper);
+}
+
+.sidebar-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar .name {
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sidebar-text);
+}
+
+.sidebar .role {
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+.sidebar .contact {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.sidebar .contact-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--sidebar-muted);
+}
+
+.sidebar .contact-item a,
+.sidebar .contact-item span:not(.contact-label) {
+  font-size: 0.8rem;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.sidebar .contact-item a {
+  color: var(--accent);
+}
+
+.sidebar-section .section-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.skills-list .skill-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--sidebar-text);
+  margin-bottom: 0.15rem;
+}
+
+.skills-list p {
+  font-size: 0.78rem;
+  color: var(--sidebar-muted);
+  line-height: 1.45;
+}
+
+.main-content .full-name {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-bottom: 1.5rem;
+}
+
+.section {
+  margin-bottom: 1.75rem;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.profile-text {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  text-align: justify;
+}
+
+.entry {
+  margin-bottom: 1.15rem;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.entry-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.entry-company {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.entry-date {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.entry-description {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--accent);
+}
+
+@media (max-width: 720px) {
+  .resume {
+    grid-template-columns: 1fr;
+    margin: 1rem;
+  }
+
+  .sidebar-backdrop {
+    display: none;
+  }
+
+  .sidebar {
+    background: var(--sidebar-bg);
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html {
+    font-size: 11pt;
+  }
+
+  html,
+  body {
+    background: #fff;
+    margin: 0;
+    padding: 0;
+  }
+
+  .resume {
+    --sidebar-width: 30%;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .sidebar-backdrop {
+    width: 30%;
+    border-radius: 0;
+  }
+
+  .sidebar {
+    padding: 10mm 6mm;
+  }
+
+  .sidebar .name {
+    font-size: 1.35rem;
+  }
+
+  .sidebar .role {
+    font-size: 0.85rem;
+  }
+
+  .sidebar .contact-item a,
+  .sidebar .contact-item span:not(.contact-label) {
+    font-size: 0.82rem;
+  }
+
+  .skills-list p {
+    font-size: 0.82rem;
+  }
+
+  .main-content {
+    padding: 10mm 8mm;
+  }
+
+  .profile-text,
+  .entry-description {
+    font-size: 0.9rem;
+  }
+
+  .entry-title {
+    font-size: 1rem;
+  }
+
+  .section,
+  .entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sidebar .contact-item a {
+    color: var(--sidebar-text);
+  }
+
+  a[href]::after {
+    content: none;
+  }
+}
+
+body[data-layout="sidebar"] .resume.pdf-exporting {
+  --sidebar-width: 30%;
+  width: 794px !important;
+  max-width: none !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: 30% 1fr !important;
+  align-items: stretch !important;
+  position: relative !important;
+}
+
+body[data-layout="sidebar"] .resume.pdf-exporting .sidebar-backdrop {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 30% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  border-radius: 0 !important;
+  display: block !important;
+  z-index: 0 !important;
+}
+
+body[data-layout="sidebar"] .resume.pdf-exporting {
+  background: linear-gradient(
+    to right,
+    var(--sidebar-bg) 30%,
+    var(--paper) 30%
+  ) !important;
+}
+
+body[data-layout="sidebar"] .resume.pdf-exporting .sidebar {
+  background: transparent !important;
+  align-self: stretch !important;
+}
+
+body[data-layout="sidebar"] .resume.pdf-exporting .main-content {
+  background: var(--paper) !important;
+  align-self: stretch !important;
+}

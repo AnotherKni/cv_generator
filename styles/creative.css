@@ -1,0 +1,244 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+:root {
+  --ink: #18181b;
+  --ink-muted: #52525b;
+  --accent: #7c3aed;
+  --accent-light: #ede9fe;
+  --paper: #fff;
+  --bg: #fafafa;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.resume {
+  margin: 2.5rem auto;
+  background: var(--paper);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.header {
+  position: relative;
+  padding: 2.5rem 2.75rem 2rem;
+}
+
+.header-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent), #a78bfa, #ec4899);
+}
+
+.header-content {
+  position: relative;
+}
+
+.name {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.name em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.role {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-top: 0.4rem;
+  font-weight: 500;
+}
+
+.contact-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.chip {
+  font-size: 0.78rem;
+  padding: 0.35rem 0.75rem;
+  background: var(--accent-light);
+  color: var(--accent);
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 0;
+  border-top: 1px solid #f4f4f5;
+}
+
+.content-main {
+  padding: 1.75rem 2.75rem 2.5rem;
+}
+
+.content-aside {
+  padding: 1.75rem 1.75rem 2.5rem;
+  background: #fafafa;
+  border-left: 1px solid #f4f4f5;
+}
+
+.section {
+  margin-bottom: 1.65rem;
+}
+
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-title span {
+  font-size: 0.7rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.profile-text {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.entry {
+  margin-bottom: 1.15rem;
+  padding: 0.85rem 1rem;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.entry-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.entry-company {
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-top: 0.1rem;
+}
+
+.entry-date {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  background: #fff;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.entry-description {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.4rem;
+}
+
+.skills-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.skills-tags .skill-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 0.2rem;
+}
+
+.skills-tags p {
+  font-size: 0.82rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .resume {
+    margin: 1rem;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-aside {
+    border-left: none;
+    border-top: 1px solid #f4f4f5;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .resume {
+    max-width: none;
+    margin: 0;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr 220px;
+  }
+
+  .section,
+  .entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .chip {
+    background: #f4f4f5;
+    color: var(--ink);
+  }
+
+  a[href]::after {
+    content: none;
+  }
+}
