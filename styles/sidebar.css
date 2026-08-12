@@ -209,7 +209,7 @@ body {
   border-left: 2px solid var(--accent);
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .resume {
     grid-template-columns: 1fr;
     margin: 1rem;
@@ -231,7 +231,7 @@ body {
   }
 
   html {
-    font-size: 11pt;
+    font-size: 14px;
   }
 
   html,
@@ -243,52 +243,41 @@ body {
 
   .resume {
     --sidebar-width: 30%;
-    width: 100%;
-    max-width: none;
+    width: 210mm;
+    max-width: 210mm;
+    min-width: 210mm;
+    min-height: 297mm;
     margin: 0;
     padding: 0;
     box-shadow: none;
     border-radius: 0;
-    overflow: visible;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    background: linear-gradient(
+      to right,
+      var(--sidebar-bg) 30%,
+      var(--paper) 30%
+    );
   }
 
   .sidebar-backdrop {
+    display: block;
     width: 30%;
+    height: 100%;
+    min-height: 297mm;
     border-radius: 0;
+    background: var(--sidebar-bg);
   }
 
   .sidebar {
-    padding: 10mm 6mm;
-  }
-
-  .sidebar .name {
-    font-size: 1.35rem;
-  }
-
-  .sidebar .role {
-    font-size: 0.85rem;
-  }
-
-  .sidebar .contact-item a,
-  .sidebar .contact-item span:not(.contact-label) {
-    font-size: 0.82rem;
-  }
-
-  .skills-list p {
-    font-size: 0.82rem;
+    padding: 12mm 7mm;
+    background: transparent;
   }
 
   .main-content {
-    padding: 10mm 8mm;
-  }
-
-  .profile-text,
-  .entry-description {
-    font-size: 0.9rem;
-  }
-
-  .entry-title {
-    font-size: 1rem;
+    padding: 12mm 10mm;
+    background: var(--paper);
   }
 
   .section,
@@ -304,48 +293,4 @@ body {
   a[href]::after {
     content: none;
   }
-}
-
-body[data-layout="sidebar"] .resume.pdf-exporting {
-  --sidebar-width: 30%;
-  width: 794px !important;
-  max-width: none !important;
-  overflow: visible !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-  margin: 0 !important;
-  display: grid !important;
-  grid-template-columns: 30% 1fr !important;
-  align-items: stretch !important;
-  position: relative !important;
-}
-
-body[data-layout="sidebar"] .resume.pdf-exporting .sidebar-backdrop {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 30% !important;
-  height: 100% !important;
-  min-height: 100% !important;
-  border-radius: 0 !important;
-  display: block !important;
-  z-index: 0 !important;
-}
-
-body[data-layout="sidebar"] .resume.pdf-exporting {
-  background: linear-gradient(
-    to right,
-    var(--sidebar-bg) 30%,
-    var(--paper) 30%
-  ) !important;
-}
-
-body[data-layout="sidebar"] .resume.pdf-exporting .sidebar {
-  background: transparent !important;
-  align-self: stretch !important;
-}
-
-body[data-layout="sidebar"] .resume.pdf-exporting .main-content {
-  background: var(--paper) !important;
-  align-self: stretch !important;
 }

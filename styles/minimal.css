@@ -144,7 +144,7 @@ body {
   color: var(--ink-muted);
 }
 
-@media (max-width: 640px) {
+@media screen and (max-width: 640px) {
   .resume {
     margin: 1rem;
     padding: 2rem 1.5rem;
@@ -162,6 +162,10 @@ body {
     margin: 0;
   }
 
+  html {
+    font-size: 14px;
+  }
+
   html,
   body {
     margin: 0;
@@ -173,10 +177,14 @@ body {
   }
 
   .resume {
-    max-width: none;
+    width: 210mm;
+    max-width: 210mm;
+    min-width: 210mm;
+    min-height: 297mm;
     margin: 0;
-    padding: 0;
+    padding: 14mm 16mm;
     border: none;
+    box-shadow: none;
   }
 
   .section,

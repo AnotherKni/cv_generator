@@ -1,5 +1,18 @@
-const PDF_WIDTH_PX = 794;
-const PDF_PAGE_HEIGHT_PX = Math.round(PDF_WIDTH_PX * (297 / 210));
+function buildPdfFilename() {
+  const data = getResumeData();
+  return `${data?.name?.first || "curriculo"}-${data?.name?.last || "cv"}`
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "curriculo";
+}
+
+function getStylesheetHtml() {
+  return [...document.querySelectorAll('link[rel="stylesheet"], style')]
+    .map((node) => node.outerHTML)
+    .join("\n");
+}
 
 function copyInlineStyles(source, target) {
   [...source.style].forEach((prop) => {
@@ -11,189 +24,102 @@ function copyInlineStyles(source, target) {
   });
 }
 
-function getExportHeight(contentHeight, isSidebar) {
-  if (isSidebar && contentHeight < PDF_PAGE_HEIGHT_PX) {
-    return PDF_PAGE_HEIGHT_PX;
-  }
-  return contentHeight;
-}
-
-function measureContentHeight(clone) {
-  return Math.max(
-    clone.scrollHeight,
-    clone.offsetHeight,
-    clone.querySelector(".main-content")?.scrollHeight || 0,
-    clone.querySelector(".sidebar")?.scrollHeight || 0
-  );
-}
-
-function getSidebarColors(clone) {
-  const sidebarBg =
-    clone.style.getPropertyValue("--sidebar-bg").trim() ||
-    getComputedStyle(clone).getPropertyValue("--sidebar-bg").trim() ||
-    "#0f172a";
-  const paper =
-    clone.style.getPropertyValue("--paper").trim() ||
-    getComputedStyle(clone).getPropertyValue("--paper").trim() ||
-    "#ffffff";
-  return { sidebarBg, paper };
-}
-
-function prepareSidebarForExport(clone, exportHeight) {
-  const { sidebarBg, paper } = getSidebarColors(clone);
-
-  clone.style.display = "grid";
-  clone.style.gridTemplateColumns = "30% 1fr";
-  clone.style.alignItems = "stretch";
-  clone.style.position = "relative";
-  clone.style.overflow = "hidden";
-  clone.style.height = exportHeight + "px";
-  clone.style.minHeight = exportHeight + "px";
-  clone.style.background = `linear-gradient(to right, ${sidebarBg} 30%, ${paper} 30%)`;
-
-  const backdrop = clone.querySelector(".sidebar-backdrop");
-  const sidebar = clone.querySelector(".sidebar");
-  const mainContent = clone.querySelector(".main-content");
-
-  if (backdrop) {
-    backdrop.style.display = "block";
-    backdrop.style.position = "absolute";
-    backdrop.style.top = "0";
-    backdrop.style.left = "0";
-    backdrop.style.width = "30%";
-    backdrop.style.height = exportHeight + "px";
-    backdrop.style.background = sidebarBg;
-    backdrop.style.zIndex = "0";
-  }
-
-  if (sidebar) {
-    sidebar.style.position = "relative";
-    sidebar.style.zIndex = "1";
-    sidebar.style.background = "transparent";
-    sidebar.style.minHeight = exportHeight + "px";
-    sidebar.style.alignSelf = "stretch";
-  }
-
-  if (mainContent) {
-    mainContent.style.position = "relative";
-    mainContent.style.zIndex = "1";
-    mainContent.style.background = paper;
-    mainContent.style.minHeight = exportHeight + "px";
-    mainContent.style.alignSelf = "stretch";
-  }
-}
-
-function stripPreviewHints(clone) {
-  clone.querySelectorAll(".field-placeholder, .section-empty").forEach((el) => el.remove());
-}
-
-function createExportClone(resume) {
-  const wrapper = document.createElement("div");
-  wrapper.id = "pdf-export-wrapper";
-  wrapper.setAttribute("aria-hidden", "true");
-
+function preparePrintClone(resume) {
   const clone = resume.cloneNode(true);
-  clone.removeAttribute("id");
-  clone.classList.add("pdf-exporting");
+  clone.id = "resume";
   copyInlineStyles(resume, clone);
-
-  wrapper.style.cssText =
-    "position:fixed;left:0;top:0;width:" +
-    PDF_WIDTH_PX +
-    "px;margin:0;padding:0;background:#fff;z-index:-1;opacity:0;pointer-events:none;overflow:visible;";
-  clone.style.width = PDF_WIDTH_PX + "px";
-  clone.style.maxWidth = "none";
-  clone.style.minWidth = "0";
-  clone.style.margin = "0";
-  clone.style.boxShadow = "none";
-  clone.style.borderRadius = "0";
-  clone.style.transform = "none";
-  clone.style.position = "relative";
-  clone.style.left = "0";
-  clone.style.top = "0";
-
-  wrapper.appendChild(clone);
-  stripPreviewHints(clone);
-  document.body.appendChild(wrapper);
-
-  return { wrapper, clone };
+  clone.querySelectorAll(".field-placeholder, .section-empty").forEach((el) => el.remove());
+  return clone;
 }
 
-function waitForRender() {
-  return new Promise((resolve) => {
-    requestAnimationFrame(() => requestAnimationFrame(resolve));
-  });
+function waitForStyles(doc) {
+  const links = [...doc.querySelectorAll('link[rel="stylesheet"]')];
+  return Promise.all(
+    links.map(
+      (link) =>
+        new Promise((resolve) => {
+          if (link.sheet) {
+            resolve();
+            return;
+          }
+          link.addEventListener("load", resolve, { once: true });
+          link.addEventListener("error", resolve, { once: true });
+        })
+    )
+  );
 }
 
 async function exportPdf() {
   const resume = document.getElementById("resume");
-  const button = document.getElementById("pdf-export");
-
   if (!resume) return;
 
-  if (typeof html2pdf === "undefined") {
-    window.print();
-    return;
-  }
+  const filename = buildPdfFilename();
+  const layout = document.body.dataset.layout || "";
+  const clone = preparePrintClone(resume);
+  const styles = getStylesheetHtml();
 
-  const originalLabel = button?.textContent;
-  if (button) {
-    button.disabled = true;
-    button.textContent = "Gerando PDF...";
-  }
+  const iframe = document.createElement("iframe");
+  iframe.setAttribute("aria-hidden", "true");
+  iframe.style.cssText =
+    "position:fixed;left:0;top:0;width:210mm;height:297mm;border:0;opacity:0;pointer-events:none;z-index:-1;";
+  document.body.appendChild(iframe);
 
-  const data = getResumeData();
-  const filename = `${data?.name?.first || "curriculo"}-${data?.name?.last || "cv"}`
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+  const doc = iframe.contentDocument;
+  doc.open();
+  doc.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <base href="${document.baseURI}">
+  <title>${filename}</title>
+  ${styles}
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      width: 210mm;
+      min-height: 297mm;
+    }
+    body {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .toolbar,
+    .editor-panel {
+      display: none !important;
+    }
+    .resume {
+      margin: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      width: 210mm !important;
+      max-width: 210mm !important;
+      min-width: 210mm !important;
+      min-height: 297mm !important;
+    }
+  </style>
+</head>
+<body data-layout="${layout}"></body>
+</html>`);
+  doc.close();
 
-  const isSidebar = document.body.dataset.layout === "sidebar";
-  const { wrapper, clone } = createExportClone(resume);
+  doc.body.appendChild(clone);
+
+  const cleanup = () => {
+    iframe.remove();
+  };
 
   try {
-    await waitForRender();
-
-    const contentHeight = measureContentHeight(clone);
-    const exportHeight = getExportHeight(contentHeight, isSidebar);
-
-    if (isSidebar) {
-      prepareSidebarForExport(clone, exportHeight);
+    await waitForStyles(doc);
+    if (doc.fonts?.ready) {
+      await doc.fonts.ready;
     }
+  } catch (_) {}
 
-    await waitForRender();
-
-    await html2pdf()
-      .set({
-        margin: 0,
-        filename: `${filename || "curriculo"}.pdf`,
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          logging: false,
-          backgroundColor: "#ffffff",
-          scrollX: 0,
-          scrollY: 0,
-          x: 0,
-          y: 0,
-          width: PDF_WIDTH_PX,
-          height: exportHeight,
-          windowWidth: PDF_WIDTH_PX,
-          windowHeight: exportHeight
-        },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-        pagebreak: { mode: ["avoid-all"] }
-      })
-      .from(clone)
-      .save();
-  } finally {
-    wrapper.remove();
-    if (button) {
-      button.disabled = false;
-      button.textContent = originalLabel;
-    }
-  }
+  iframe.contentWindow.focus();
+  iframe.contentWindow.addEventListener("afterprint", cleanup, { once: true });
+  setTimeout(cleanup, 60000);
+  iframe.contentWindow.print();
 }

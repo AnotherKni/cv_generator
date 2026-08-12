@@ -168,7 +168,7 @@ body {
   color: var(--ink-muted);
 }
 
-@media (max-width: 640px) {
+@media screen and (max-width: 640px) {
   .resume {
     margin: 1rem;
   }
@@ -194,6 +194,10 @@ body {
     margin: 0;
   }
 
+  html {
+    font-size: 15px;
+  }
+
   html,
   body {
     margin: 0;
@@ -205,9 +209,26 @@ body {
   }
 
   .resume {
-    max-width: none;
+    width: 210mm;
+    max-width: 210mm;
+    min-width: 210mm;
+    min-height: 297mm;
     margin: 0;
     box-shadow: none;
+    border-radius: 0;
+  }
+
+  .header-inner {
+    flex-direction: row;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .header-band {
+    background: var(--band);
+    color: var(--band-text);
   }
 
   .section,

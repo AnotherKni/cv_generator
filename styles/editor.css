@@ -516,12 +516,22 @@ body.has-editor {
 
   .workspace {
     display: block;
+    width: 100%;
     height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr;
   }
 
   .workspace-preview {
+    display: block;
+    width: 100%;
     height: auto;
     overflow: visible;
     padding: 0;
+    align-items: stretch;
+  }
+
+  .workspace-preview .resume {
+    margin: 0 !important;
   }
 }

@@ -24,6 +24,15 @@ function showEmail(value) {
   return `<a href="mailto:${escapeHtml(text)}">${escapeHtml(text)}</a>`;
 }
 
+function renderEntryExtra(extra, isEducation) {
+  const text = String(extra ?? "").trim();
+  if (isEducation) {
+    if (!text) return "";
+    return `<p class="entry-description">${escapeHtml(text)}</p>`;
+  }
+  return `<p class="entry-description">${showText(extra, PLACEHOLDERS.expDescription)}</p>`;
+}
+
 function renderEntries(entries, detailKey) {
   if (!entries.length) {
     const msg =
@@ -44,9 +53,6 @@ function renderEntries(entries, detailKey) {
       );
       const period = showText(entry.period, PLACEHOLDERS.expPeriod);
       const extra = isEducation ? entry.detail : entry.description;
-      const extraPlaceholder = isEducation
-        ? PLACEHOLDERS.eduDetail
-        : PLACEHOLDERS.expDescription;
 
       return `
       <article class="entry">
@@ -57,7 +63,7 @@ function renderEntries(entries, detailKey) {
           </div>
           <time class="entry-date">${period}</time>
         </div>
-        <p class="entry-description">${showText(extra, extraPlaceholder)}</p>
+        ${renderEntryExtra(extra, isEducation)}
       </article>`;
     })
     .join("");

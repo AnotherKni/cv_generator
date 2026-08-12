@@ -185,7 +185,7 @@ body {
   line-height: 1.45;
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
   .resume {
     margin: 1rem;
   }
@@ -206,6 +206,10 @@ body {
     margin: 0;
   }
 
+  html {
+    font-size: 14px;
+  }
+
   html,
   body {
     margin: 0;
@@ -217,7 +221,10 @@ body {
   }
 
   .resume {
-    max-width: none;
+    width: 210mm;
+    max-width: 210mm;
+    min-width: 210mm;
+    min-height: 297mm;
     margin: 0;
     box-shadow: none;
     border-radius: 0;
@@ -225,6 +232,15 @@ body {
 
   .content-grid {
     grid-template-columns: 1fr 220px;
+  }
+
+  .content-aside {
+    border-left: 1px solid #f4f4f5;
+    border-top: none;
+  }
+
+  .header-accent {
+    background: linear-gradient(90deg, var(--accent), #a78bfa, #ec4899);
   }
 
   .section,

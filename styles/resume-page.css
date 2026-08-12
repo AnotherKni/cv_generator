@@ -65,7 +65,7 @@
   width: 100%;
 }
 
-@media (max-width: 960px) {
+@media screen and (max-width: 960px) {
   .workspace-preview {
     align-items: flex-start;
     overflow-x: auto;
@@ -74,9 +74,14 @@
 
 @media print {
   .resume {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    min-height: auto;
+    width: 210mm;
+    max-width: 210mm;
+    min-width: 210mm;
+    min-height: 297mm;
+  }
+
+  .field-placeholder,
+  .section-empty {
+    display: none !important;
   }
 }
