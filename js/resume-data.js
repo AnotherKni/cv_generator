@@ -7,7 +7,10 @@ const DEFAULT_RESUME_DATA = {
   contact: {
     phone: "(41) 9916-57182",
     email: "silviogtd1.dalmolin@gmail.com",
-    address: "Rua Corvina, Curitiba"
+    address: "Rua Corvina, Curitiba",
+    github: "https://github.com/AnotherKni",
+    portfolio: "https://another-portifolio.vercel.app",
+    linkedin: "https://www.linkedin.com/in/silvio-dalmolin"
   },
   profile:
     "Desenvolvedor front-end cursando Sistemas de Informação, com 4 anos de experiência no desenvolvimento de soluções web e mobile. Possuo uma base teórica sólida somada à prática em projetos para os setores financeiro e de vendas online. Busco integrar uma equipe dinâmica, onde eu possa continuar aprendendo, contribuir com entregas de alto valor e evoluir junto aos desafios do negócio.",
@@ -55,6 +58,7 @@ const DEFAULT_RESUME_DATA = {
     text: "#1a1a2e",
     textMuted: "#4a4a68",
     textLight: "#6b6b8a",
+    date: "#6b6b8a",
     paper: "#ffffff",
     pageBg: "#f1f5f9",
     sidebarBg: "#0f172a",
@@ -67,22 +71,61 @@ function buildPhoneHref(phone) {
   return digits ? `tel:+${digits.startsWith("55") ? digits : "55" + digits}` : "";
 }
 
+function normalizeUrl(url) {
+  const text = String(url || "").trim();
+  if (!text) return "";
+  if (/^https?:\/\//i.test(text)) return text;
+  return `https://${text}`;
+}
+
+function linkDisplay(url) {
+  return String(url || "")
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .replace(/\/$/, "");
+}
+
 function normalizeData(data) {
   const normalized = structuredClone(data);
-  normalized.contact = normalized.contact || {};
+  const contactDefaults = DEFAULT_RESUME_DATA.contact;
+  const incomingContact = normalized.contact || {};
+  normalized.contact = {
+    phone: incomingContact.phone ?? "",
+    email: incomingContact.email ?? "",
+    address: incomingContact.address ?? "",
+    github:
+      incomingContact.github !== undefined
+        ? incomingContact.github
+        : contactDefaults.github,
+    portfolio:
+      incomingContact.portfolio !== undefined
+        ? incomingContact.portfolio
+        : contactDefaults.portfolio,
+    linkedin:
+      incomingContact.linkedin !== undefined
+        ? incomingContact.linkedin
+        : contactDefaults.linkedin
+  };
   normalized.contact.phoneHref = buildPhoneHref(normalized.contact.phone);
+  normalized.contact.github = normalizeUrl(normalized.contact.github);
+  normalized.contact.portfolio = normalizeUrl(normalized.contact.portfolio);
+  normalized.contact.linkedin = normalizeUrl(normalized.contact.linkedin);
   normalized.theme = {
     accent: "#2563eb",
     accentSoft: "#eff6ff",
     text: "#1a1a2e",
     textMuted: "#4a4a68",
     textLight: "#6b6b8a",
+    date: "#6b6b8a",
     paper: "#ffffff",
     pageBg: "#f1f5f9",
     sidebarBg: "#0f172a",
     headerBg: "#1e3a5f",
     ...(normalized.theme || {})
   };
+  if (!normalized.theme.date) {
+    normalized.theme.date = normalized.theme.textLight || "#6b6b8a";
+  }
   return normalized;
 }
 
@@ -97,6 +140,7 @@ async function initResumeData() {
   if (stored) {
     try {
       resumeData = normalizeData(JSON.parse(stored));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(resumeData));
       return resumeData;
     } catch {
       localStorage.removeItem(STORAGE_KEY);
@@ -172,7 +216,7 @@ function clearResumeData() {
   resumeData = normalizeData({
     name: { first: "", last: "", full: "" },
     role: "",
-    contact: { phone: "", email: "", address: "" },
+    contact: { phone: "", email: "", address: "", github: "", portfolio: "", linkedin: "" },
     profile: "",
     experience: [],
     education: [],

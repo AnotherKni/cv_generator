@@ -6,6 +6,9 @@ const PLACEHOLDERS = {
   phone: "(41) 99999-9999",
   email: "seu@email.com",
   address: "Rua, Bairro — Cidade",
+  github: "https://github.com/seu-usuario",
+  portfolio: "https://seu-portfolio.com",
+  linkedin: "https://www.linkedin.com/in/seu-perfil",
   profile:
     "Descreva sua experiência, formação, habilidades e objetivos profissionais. Ex: Desenvolvedor com X anos de experiência em...",
   expTitle: "Ex: Desenvolvedor Front-end",

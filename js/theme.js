@@ -4,6 +4,7 @@ const DEFAULT_THEME = {
   text: "#1a1a2e",
   textMuted: "#4a4a68",
   textLight: "#6b6b8a",
+  date: "#6b6b8a",
   paper: "#ffffff",
   pageBg: "#f1f5f9",
   sidebarBg: "#0f172a",
@@ -17,6 +18,7 @@ const LAYOUT_THEME_MAP = {
     "--ink": "text",
     "--ink-muted": "textMuted",
     "--ink-light": "textLight",
+    "--date": "date",
     "--paper": "paper",
     "--bg": "pageBg",
     "--border": "accentSoft"
@@ -28,6 +30,7 @@ const LAYOUT_THEME_MAP = {
     "--accent": "accent",
     "--ink": "text",
     "--ink-muted": "textMuted",
+    "--date": "date",
     "--paper": "paper",
     "--bg": "pageBg"
   },
@@ -35,6 +38,7 @@ const LAYOUT_THEME_MAP = {
     "--ink": "text",
     "--ink-muted": "textMuted",
     "--ink-light": "textLight",
+    "--date": "date",
     "--paper": "paper",
     "--bg": "pageBg",
     "--border": "accentSoft"
@@ -45,6 +49,7 @@ const LAYOUT_THEME_MAP = {
     "--accent": "headerBg",
     "--ink": "text",
     "--ink-muted": "textMuted",
+    "--date": "date",
     "--paper": "paper",
     "--bg": "pageBg"
   },
@@ -53,6 +58,7 @@ const LAYOUT_THEME_MAP = {
     "--accent-light": "accentSoft",
     "--ink": "text",
     "--ink-muted": "textMuted",
+    "--date": "date",
     "--paper": "paper",
     "--bg": "pageBg"
   }
@@ -67,7 +73,12 @@ function getThemeDefaults() {
 }
 
 function mergeTheme(theme) {
-  return { ...getThemeDefaults(), ...(theme || {}) };
+  const source = theme || {};
+  const merged = { ...getThemeDefaults(), ...source };
+  if (!source.date) {
+    merged.date = source.textLight || merged.date;
+  }
+  return merged;
 }
 
 function getLayoutThemesStore() {

@@ -15,7 +15,21 @@ function showText(value, placeholder) {
 function showLink(href, value, placeholder) {
   const text = String(value ?? "").trim();
   if (!text) return `<span class="field-placeholder">${escapeHtml(placeholder)}</span>`;
-  return `<a href="${escapeHtml(href)}">${escapeHtml(text)}</a>`;
+  const url = String(href || "").trim();
+  if (!url || url === "#") {
+    return `<span>${escapeHtml(text)}</span>`;
+  }
+  return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text)}</a>`;
+}
+
+function renderContactLink(label, url, placeholder) {
+  const href = normalizeUrl(url);
+  const text = linkDisplay(url);
+  return `
+    <div class="contact-item">
+      <span class="contact-label">${escapeHtml(label)}</span>
+      ${showLink(href, text, placeholder)}
+    </div>`;
 }
 
 function showEmail(value) {
@@ -100,7 +114,10 @@ function renderContact() {
     <div class="contact-item">
       <span class="contact-label">Endereço</span>
       <span>${showText(contact.address, PLACEHOLDERS.address)}</span>
-    </div>`;
+    </div>
+    ${renderContactLink("GitHub", contact.github, PLACEHOLDERS.github)}
+    ${renderContactLink("Portfólio", contact.portfolio, PLACEHOLDERS.portfolio)}
+    ${renderContactLink("LinkedIn", contact.linkedin, PLACEHOLDERS.linkedin)}`;
 }
 
 function renderClassic(container) {
@@ -176,6 +193,12 @@ function renderMinimal(container) {
         ${showEmail(resumeData.contact.email)}
         <span class="sep">·</span>
         <span>${showText(resumeData.contact.address, PLACEHOLDERS.address)}</span>
+        <span class="sep">·</span>
+        ${showLink(normalizeUrl(resumeData.contact.github), linkDisplay(resumeData.contact.github), PLACEHOLDERS.github)}
+        <span class="sep">·</span>
+        ${showLink(normalizeUrl(resumeData.contact.portfolio), linkDisplay(resumeData.contact.portfolio), PLACEHOLDERS.portfolio)}
+        <span class="sep">·</span>
+        ${showLink(normalizeUrl(resumeData.contact.linkedin), linkDisplay(resumeData.contact.linkedin), PLACEHOLDERS.linkedin)}
       </div>
     </header>
     <section class="section">
@@ -229,6 +252,18 @@ function renderExecutive(container) {
     </div>`;
 }
 
+function renderCreativeChip(href, text, placeholder) {
+  const label = String(text ?? "").trim();
+  if (!label) {
+    return `<span class="chip field-placeholder">${escapeHtml(placeholder)}</span>`;
+  }
+  const url = String(href || "").trim();
+  if (!url) {
+    return `<span class="chip">${escapeHtml(label)}</span>`;
+  }
+  return `<a href="${escapeHtml(url)}" class="chip" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+}
+
 function renderCreative(container) {
   const resumeData = getResumeData();
   const phoneText = String(resumeData.contact.phone ?? "").trim();
@@ -242,21 +277,24 @@ function renderCreative(container) {
         <h1 class="name">${showText(resumeData.name.first, PLACEHOLDERS.nameFirst)} <em>${showText(resumeData.name.last, PLACEHOLDERS.nameLast)}</em></h1>
         <p class="role">${showText(resumeData.role, PLACEHOLDERS.role)}</p>
         <div class="contact-chips">
-          ${
-            phoneText
-              ? `<a href="${escapeHtml(resumeData.contact.phoneHref)}" class="chip">${escapeHtml(phoneText)}</a>`
-              : `<span class="chip field-placeholder">${escapeHtml(PLACEHOLDERS.phone)}</span>`
-          }
-          ${
-            emailText
-              ? `<a href="mailto:${escapeHtml(emailText)}" class="chip">${escapeHtml(emailText)}</a>`
-              : `<span class="chip field-placeholder">${escapeHtml(PLACEHOLDERS.email)}</span>`
-          }
-          ${
-            addressText
-              ? `<span class="chip">${escapeHtml(addressText)}</span>`
-              : `<span class="chip field-placeholder">${escapeHtml(PLACEHOLDERS.address)}</span>`
-          }
+          ${renderCreativeChip(resumeData.contact.phoneHref, phoneText, PLACEHOLDERS.phone)}
+          ${renderCreativeChip(emailText ? `mailto:${emailText}` : "", emailText, PLACEHOLDERS.email)}
+          ${renderCreativeChip("", addressText, PLACEHOLDERS.address)}
+          ${renderCreativeChip(
+            normalizeUrl(resumeData.contact.github),
+            linkDisplay(resumeData.contact.github),
+            PLACEHOLDERS.github
+          )}
+          ${renderCreativeChip(
+            normalizeUrl(resumeData.contact.portfolio),
+            linkDisplay(resumeData.contact.portfolio),
+            PLACEHOLDERS.portfolio
+          )}
+          ${renderCreativeChip(
+            normalizeUrl(resumeData.contact.linkedin),
+            linkDisplay(resumeData.contact.linkedin),
+            PLACEHOLDERS.linkedin
+          )}
         </div>
       </div>
     </header>

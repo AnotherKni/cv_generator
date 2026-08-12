@@ -7,6 +7,7 @@
   --accent: #38bdf8;
   --ink: #0f172a;
   --ink-muted: #475569;
+  --date: #94a3b8;
   --paper: #ffffff;
   --bg: #f1f5f9;
 }
@@ -198,7 +199,7 @@ body {
 
 .entry-date {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: var(--date);
   white-space: nowrap;
 }
 

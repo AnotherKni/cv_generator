@@ -264,6 +264,7 @@ const Editor = {
           ${this.colorField("Texto principal", "theme_text", theme.text)}
           ${this.colorField("Texto secundário", "theme_textMuted", theme.textMuted)}
           ${this.colorField("Texto claro", "theme_textLight", theme.textLight)}
+          ${this.colorField("Cor das datas", "theme_date", theme.date)}
           ${this.colorField("Fundo do currículo", "theme_paper", theme.paper)}
           ${this.colorField("Fundo da página", "theme_pageBg", theme.pageBg)}
           ${this.colorField("Barra lateral", "theme_sidebarBg", theme.sidebarBg)}
@@ -368,6 +369,9 @@ const Editor = {
         ${this.field("Telefone", "contact_phone", data.contact.phone, "tel", null, PLACEHOLDERS.phone)}
         ${this.field("E-mail", "contact_email", data.contact.email, "email", null, PLACEHOLDERS.email)}
         ${this.field("Endereço", "contact_address", data.contact.address, "text", null, PLACEHOLDERS.address)}
+        ${this.field("GitHub", "contact_github", data.contact.github, "url", null, PLACEHOLDERS.github)}
+        ${this.field("Portfólio", "contact_portfolio", data.contact.portfolio, "url", null, PLACEHOLDERS.portfolio)}
+        ${this.field("LinkedIn", "contact_linkedin", data.contact.linkedin, "url", null, PLACEHOLDERS.linkedin)}
         `
       ),
       this.accordion(
@@ -498,7 +502,10 @@ const Editor = {
       contact: {
         phone: document.getElementById("contact_phone")?.value.trim() || "",
         email: document.getElementById("contact_email")?.value.trim() || "",
-        address: document.getElementById("contact_address")?.value.trim() || ""
+        address: document.getElementById("contact_address")?.value.trim() || "",
+        github: document.getElementById("contact_github")?.value.trim() || "",
+        portfolio: document.getElementById("contact_portfolio")?.value.trim() || "",
+        linkedin: document.getElementById("contact_linkedin")?.value.trim() || ""
       },
       profile: document.getElementById("profile")?.value.trim() || "",
       experience: this.readList("exp", ["title", "company", "period", "description"]),
@@ -510,6 +517,7 @@ const Editor = {
         text: document.getElementById("theme_text")?.value || DEFAULT_THEME.text,
         textMuted: document.getElementById("theme_textMuted")?.value || DEFAULT_THEME.textMuted,
         textLight: document.getElementById("theme_textLight")?.value || DEFAULT_THEME.textLight,
+        date: document.getElementById("theme_date")?.value || DEFAULT_THEME.date,
         paper: document.getElementById("theme_paper")?.value || DEFAULT_THEME.paper,
         pageBg: document.getElementById("theme_pageBg")?.value || DEFAULT_THEME.pageBg,
         sidebarBg: document.getElementById("theme_sidebarBg")?.value || DEFAULT_THEME.sidebarBg,
